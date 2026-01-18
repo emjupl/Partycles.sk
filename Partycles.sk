@@ -1,0 +1,310 @@
+on load:
+	set {prefix} to ""
+
+function sendParticleChangedMessage(p: player):
+	send "%{prefix}%&7Efekt został zmieniony na &a%{EffectEquipped}%&7." to {_p}
+
+on player move:
+	if player has permission "rmw.trails":
+		if {boolean.%player's name%} is yes:
+			set {_v} to vector(0, 0.5, 0)
+			if {ActualEffectEquipped.%player's name%} is "Serca.%player's name%":
+				draw 1 of heart at player ~ {_} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "Chmury.%player's name%":
+				draw 1 of cloud at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "Elektrycznosc.%player's name%":
+				draw 1 of electric spark at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "Kryty.%player's name%":
+				draw 1 of crit at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "Muzyka.%player's name%":
+				draw 1 of note at player ~ {_v} with extra 1 to all players
+			if {ActualEffectEquipped.%player's name%} is "Plomien.%player's name%":
+				draw 1 of flame at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "NiebieskiPlomien.%player's name%":
+				draw 1 of soul fire flame at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "Portal.%player's name%":
+				draw 1 of portal at player ~ {_v} with extra 1 to all players
+			if {ActualEffectEquipped.%player's name%} is "Lawa.%player's name%":
+				draw 1 of lava at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "OddechSmoka.%player's name%":
+				draw 1 of dragon breath at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "EndRod.%player's name%":
+				draw 1 of end rod at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "ZatruteSerca.%player's name%":
+				draw 1 of damage indicator at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "Atrament.%player's name%":
+				draw 1 of squid ink at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "SwiecacyAtrament.%player's name%":
+				draw 1 of glow squid ink at player ~ {_v} with extra 9 to all players
+			if {ActualEffectEquipped.%player's name%} is "Babelki.%player's name%":
+				draw 1 of bubble at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "WybuchajaceBabelki.%player's name%":
+				draw 1 of bubble pop at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "SmiesznaRybka.%player's name%":
+				draw 1 of nautilus at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "Delfin.%player's name%":
+				draw 1 of dolphin at player ~ {_v} with extra 1 to all players
+			if {ActualEffectEquipped.%player's name%} is "SygnalDymny.%player's name%":
+				draw 1 of campfire signal smoke at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "Obsydian.%player's name%":
+				draw 1 of falling_obsidian_tear at player ~ {_v} with extra 1 to all players
+			if {ActualEffectEquipped.%player's name%} is "Fajerwerki.%player's name%":
+				draw 1 of firework at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "Lowienie.%player's name%":
+				draw 1 of fishing at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "Poswiata.%player's name%":
+				draw 1 of glow at player ~ {_v} with extra 1 to all players
+			if {ActualEffectEquipped.%player's name%} is "SzczesliwyWiesniak.%player's name%":
+				draw 1 of happy villager at player ~ {_v} with extra 1 to all players
+			if {ActualEffectEquipped.%player's name%} is "Sniezka.%player's name%":
+				draw 1 of snowflake at player ~ {_v} with extra 0 to all players
+			if {ActualEffectEquipped.%player's name%} is "Miod.%player's name%":
+				draw 1 of wax on at player ~ {_v} with extra 1 to all players
+
+		
+command /trail [<text>]:
+	executable by: player
+	aliases: /particles, /efekt, /efekty
+	permission: rmw.trails
+	permission message: &cNie mozesz tego uzyc! Brak permisji. (rmw.trails)
+	description: &7Komenda /trail pozwala ci wlaczyc lub wylaczyc podazajaca za toba sciezke z particlesow.
+	trigger:
+	
+		if arg 1 is "help":
+			send ""
+			send "&7Komenda /trail pozwala ci wlaczyc menu, w ktorym mozesz wlaczyc, wybrac lub wylaczyc sciezke z particlesow."
+			send "&7Mozesz uzyc rowniez /particles, /efekty lub /efekt."
+			send ""
+			
+		if arg 1 is not set:
+		
+			set {_settingsgui} to chest inventory with 6 row named "Menu efektow"
+			set {_i} to 0
+			loop 63 times:
+				set slot {_i} of {_settingsgui} to gray stained glass pane named "&8..." # change to "gray glass pane" for older minecraft versions
+				add 1 to {_i}
+				
+			set {_settingsgui}'s slot 4 to red wool named "&cBrak" with lore "&7To tyle, po prostu wylaczysz efekt"
+			set {_settingsgui}'s slot 45 to barrier named "&cWyjdz"
+				
+			set {_settingsgui}'s slot 10 to apple named "&6Serca" with lore "&7Duzo milosci! ID: heart"
+			set {_settingsgui}'s slot 11 to string named "&6Chmury" with lore "&7Idziemy przykurzyc? ID: cloud"
+			set {_settingsgui}'s slot 12 to nether star named "&6Elektrycznosc" with lore "&7Ten tymbark to chyba z pradem.. ID: electric spark"
+			set {_settingsgui}'s slot 13 to iron sword named "&6Kryty" with lore "&7Mocny zawodnik sie trafil ID: crit"
+			set {_settingsgui}'s slot 14 to note block named "&6Muzyka" with lore "&7Chyba bardzo lubisz muzyke ID: note"
+			set {_settingsgui}'s slot 15 to campfire named "&6Plomien" with lore "&7Goraca z ciebie istotka :3 ID: flame"
+			set {_settingsgui}'s slot 16 to soul campfire named "&6Niebieski plomien" with lore "&7Niebieska z ciebie istotka :3 ID: soul fire flame"
+			set {_settingsgui}'s slot 19 to obsidian named "&6Portal" with lore "&7Przeniesmy sie w inny swiat! ID: portal"
+			set {_settingsgui}'s slot 20 to lava bucket named "&6Lawa" with lore "&7Kliknij Q na lawe aby przepalic jedzenie :D ID: lava"
+			set {_settingsgui}'s slot 21 to dragon head named "&6Oddech smoka" with lore "&7Myslales kiedys o tresowaniu smoka? ID: dragon breath"
+			set {_settingsgui}'s slot 22 to end rod named "&6End rod" with lore "&7Rozdzka konca? ID: end rod"
+			set {_settingsgui}'s slot 23 to splash potion of poison named "&6Zatrute serca" with lore "&7Romans czy trucizna? ID: damage indicator"
+			set {_settingsgui}'s slot 24 to ink sac named "&6Atrament" with lore "&7Poezja w kropce, magia w flakonie. ID: squid ink"
+			set {_settingsgui}'s slot 25 to glow ink sac named "&6Swiecacy atrament" with lore "&7Gwiazdy w butelce, magia na kartce. ID: glow squid ink"
+			set {_settingsgui}'s slot 28 to water bottle named "&6Babelki" with lore "&7Radosc w powietrzu, usmiech w bance. ID: bubble"
+			set {_settingsgui}'s slot 29 to water bucket named "&6Wybuchajace babelki" with lore "&7Jak plany na poniedzialek po weekendzie. ID: bubble pop"
+			set {_settingsgui}'s slot 30 to tropical fish named "&6Smieszna rybka" with lore "&7Dziwnie byloby napisac 'Lodzik'... ID: nautilus"
+			set {_settingsgui}'s slot 31 to dolphin spawn egg named "&6Delfin" with lore "&7Rekin o wyższej uczuciowości. ID: dolphin"
+			set {_settingsgui}'s slot 32 to fire charge named "&6Sygnal dymny" with lore "&7Czy ktos mnie uratuje? D: ID: campfire signal smoke"
+			set {_settingsgui}'s slot 33 to obsidian named "&6Obsydian" with lore "&7Obsydianowe lzy ID: falling_obsidian_tear"
+			set {_settingsgui}'s slot 34 to firework named "&6Fajerwerki" with lore "&7Wybuchowe doznania ID: firework"
+			set {_settingsgui}'s slot 38 to fishing rod named "&6Lowienie" with lore "&7Czuje sie jak ryba w wodzie... ID: fishing"
+			set {_settingsgui}'s slot 39 to glowstone named "&6Poswiata" with lore "&7Rozswieci ci droge nawet w najciemniejszym cave'ie! ID: poswiata"
+			set {_settingsgui}'s slot 40 to emerald named "&6Szczesliwy wiesniak" with lore "&7Milo sie z toba robi interesy ;) ID: happy villager"
+			set {_settingsgui}'s slot 41 to snowball named "&6Sniezka" with lore "&7Uwaga, bo slisko. ID: snowflake"
+			set {_settingsgui}'s slot 42 to honey bottle named "&6Miod" with lore "&7Kubus puchatek :3 ID: wax on"
+			
+			open {_settingsgui} to player
+			
+
+on inventory click:
+	event-inventory is not player inventory
+	if name of the event-inventory is "Menu efektow":
+		cancel event
+		
+		if clicked slot is 10:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Serca.%player's name%"
+			set {EffectEquipped} to "Serca"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 11:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Chmury.%player's name%"
+			set {EffectEquipped} to "Chmury"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 12:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Elektrycznosc.%player's name%"
+			set {EffectEquipped} to "Elektrycznosc"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 13:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Kryty.%player's name%"
+			set {EffectEquipped} to "Kryty"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 14:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Muzyka.%player's name%"
+			set {EffectEquipped} to "Muzyka"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 15:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Plomien.%player's name%"
+			set {EffectEquipped} to "Plomien"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 16:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "NiebieskiPlomien.%player's name%"
+			set {EffectEquipped} to "Niebieski Plomien"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 19:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Portal.%player's name%"
+			set {EffectEquipped} to "Portal"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 20:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Lawa.%player's name%"
+			set {EffectEquipped} to "Lawa"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 21:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "OddechSmoka.%player's name%"
+			set {EffectEquipped} to "Oddech Smoka"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 22:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "EndRod.%player's name%"
+			set {EffectEquipped} to "End Rod"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 23:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "ZatruteSerca.%player's name%"
+			set {EffectEquipped} to "Zatrute Serca"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 24:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Atrament.%player's name%"
+			set {EffectEquipped} to "Atrament"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 25:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "SwiecacyAtrament.%player's name%"
+			set {EffectEquipped} to "Swiecacy Atrament"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 28:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Babelki.%player's name%"
+			set {EffectEquipped} to "Babelki"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 29:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "WybuchajaceBabelki.%player's name%"
+			set {EffectEquipped} to "Wybuchajace Babelki"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 30:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "SmiesznaRybka.%player's name%"
+			set {EffectEquipped} to "Smieszna Rybka"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 31:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Delfin.%player's name%"
+			set {EffectEquipped} to "Delfin"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 32:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "SygnalDymny.%player's name%"
+			set {EffectEquipped} to "Sygnal Dymny"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 33:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Obsydian.%player's name%"
+			set {EffectEquipped} to "Obsydian"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 34:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Fajerwerki.%player's name%"
+			set {EffectEquipped} to "Fajerwerki"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 38:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Lowienie.%player's name%"
+			set {EffectEquipped} to "Lowienie"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 39:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Poswiata.%player's name%"
+			set {EffectEquipped} to "Poswiata"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 40:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "SzczesliwyWiesniak.%player's name%"
+			set {EffectEquipped} to "Szczesliwy Wiesniak"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 41:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Sniezka.%player's name%"
+			set {EffectEquipped} to "Sniezka"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		if clicked slot is 42:
+			set {boolean.%player's name%} to yes
+			set {ActualEffectEquipped.%player's name%} to "Miod.%player's name%"
+			set {EffectEquipped} to "Miod"
+			sendParticleChangedMessage(player)
+			close player's inventory
+		
+		
+		
+		
+		
+		if clicked slot is 4:
+			send "%{prefix}%&7Efekt został zmieniony na &cBrak&7."
+			set {boolean.%player's name%} to no
+			close player's inventory
+			
+		if clicked slot is 45:
+			close player's inventory
+
+
+
+
+
+
+
+on tab complete of "/trail":
+	set tab completions for position 1 to "help"
+	
+on tab complete of "/efekt":
+	set tab completions for position 1 to "help"
+	
+on tab complete of "/efekty":
+	set tab completions for position 1 to "help"
+	
+on tab complete of "/particles":
+	set tab completions for position 1 to "help"
